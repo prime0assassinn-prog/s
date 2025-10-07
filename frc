@@ -1,0 +1,12 @@
+// Example for 4-motor tank drive (2 per side)
+PWMSparkMax leftFront  = new PWMSparkMax(0);
+PWMSparkMax leftBack   = new PWMSparkMax(1);
+PWMSparkMax rightFront = new PWMSparkMax(2);
+PWMSparkMax rightBack  = new PWMSparkMax(3);
+
+// Group motors on each side
+MotorControllerGroup leftGroup  = new MotorControllerGroup(leftFront, leftBack);
+MotorControllerGroup rightGroup = new MotorControllerGroup(rightFront, rightBack);
+
+// Create differential drive
+DifferentialDrive drive = new DifferentialDrive(leftGroup, rightGroup);
